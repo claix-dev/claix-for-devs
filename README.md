@@ -41,7 +41,6 @@ Claix does not copy your data into a vector index. Retrieve reads the database w
 | --- | --- | --- |
 | **Claix Retrieve** | Controlled reads. The agent asks in plain language and gets raw rows or typed answers from the live database. PostgreSQL, MySQL, MariaDB, and Postgres-compatible databases such as Supabase. | `POST /retrieve/{agent_name}`, MCP `claix.retrieve.ask`, A2A |
 | **Claix Guard** | Checks every `INSERT`, `UPDATE`, and `DELETE` an agent proposes against rules you wrote in plain English. Returns allow or deny, with the reason. Claix does not execute the statement. | `POST /check-sql` |
-| **Claix Ingest** | Turns PDFs, Excel, Word, images, audio, text, HTML, and XML into schema-validated JSON or Markdown. With Save Data on, a mapped row can be inserted into the connected database. | `POST /api/*-json`, `POST /api/*-markdown`, the Python and TypeScript SDKs |
 
 ---
 
@@ -198,7 +197,7 @@ Routes and agents can also be managed over the API: `POST /routes`, `PUT /routes
 
 ### MCP
 
-Hosted server, version 1.13.0, 32 tools. Retrieve tools are `claix.retrieve.ask`, `claix.routes.*`, and `claix.agents.*`. The rest cover Ingest: schemas, extraction, agent mode, Markdown, multi-document questions, and JSON to Excel.
+Hosted server for Retrieve and Guard: `claix.retrieve.ask`, `claix.guard.check`, `claix.routes.*`, and `claix.agents.*`.
 
 ```json
 {
@@ -218,38 +217,6 @@ Repository: [claix-dev/claix-mcp](https://github.com/claix-dev/claix-mcp). Docs:
 ### A2A
 
 Other agents discover Claix at [/.well-known/agent.json](https://claix.dev/.well-known/agent.json) and send tasks to `POST https://claix.dev/a2a`. Docs: [claix.dev/documentation/a2a](https://claix.dev/documentation/a2a).
-
-### SDKs
-
-The Python and TypeScript packages are the typed clients for **Claix Ingest**. Retrieve and Guard are on the HTTP API above. Those clients do not wrap those calls yet.
-
-```bash
-pip install claix-ai
-npm install claix-ai
-```
-
-- Python: [Gaelproodoos/claix-python](https://github.com/Gaelproodoos/claix-python)
-- TypeScript: [Gaelproodoos/claix-typescript](https://github.com/Gaelproodoos/claix-typescript)
-- SDK docs: [claix.dev/documentation/sdks](https://claix.dev/documentation/sdks)
-
----
-
-## Claix Ingest
-
-Ingest gets documents into structured data. It is separate from Retrieve. Once the rows are in your database, a Retrieve agent can answer questions about them.
-
-| Input | Endpoint |
-| --- | --- |
-| Excel / CSV → JSON | `POST /api/excel-json` |
-| PDF → JSON | `POST /api/pdf-json` |
-| Word, text, Markdown, RTF → JSON | `POST /api/doc-json` |
-| Image → JSON | `POST /api/img-json` |
-| Text, HTML, XML → JSON | `POST /api/txt-json` |
-| Audio → JSON | `POST /api/audio-json` |
-| File → Markdown | `POST /api/{type}-markdown` |
-| Several files, up to 5 questions | `POST /multi-document` |
-
-With your own LLM key, Ingest has no extra Claix processing fee. You pay your provider's tokens. Full reference: [claix.dev/documentation](https://claix.dev/documentation).
 
 ---
 
@@ -282,7 +249,7 @@ Each question in a request counts as one question. With your own key, test the m
 - An agent can read everything its routes allow, for every end user. If each person should see only their own rows, enforce that in the database or in your application.
 - Claix is hosted. This repository does not ship a self-hosted deployment.
 - A model writes the Retrieve queries. A query can be valid, allowed, and still answer the wrong question. Clear table descriptions, explicit relationships, and traces are how you catch that.
-- Retrieve does not write. Guard does not execute. Ingest inserts a row only when you turn Save Data on.
+- Retrieve does not write. Guard does not execute the statement.
 - Claix returns data and verdicts to your agent. It does not include dashboards or charts.
 
 ---
@@ -303,6 +270,6 @@ This repository is the public guide for the hosted Claix API.
 
 Useful contributions: examples in Python, JavaScript, Node.js, PHP, and n8n; route and business-prompt examples; A2A and MCP client snippets; corrections when an endpoint in this file drifts from [the documentation](https://claix.dev/documentation).
 
-Do not commit API keys, database credentials, private documents, or customer records.
+Do not commit API keys, database credentials, or customer records.
 
 For the latest endpoints, limits, supported databases, pricing, and terms, use the [Claix documentation](https://claix.dev/documentation).
