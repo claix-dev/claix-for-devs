@@ -6,7 +6,7 @@
 [![REST](https://img.shields.io/badge/API-REST-0EA5E9?style=flat-square)](https://claix.dev/documentation)
 [![MCP](https://img.shields.io/badge/Protocol-MCP-7C3AED?style=flat-square)](https://claix.dev/mcp)
 [![A2A](https://img.shields.io/badge/Protocol-A2A-7C3AED?style=flat-square)](https://claix.dev/.well-known/agent.json)
-[![Pricing](https://img.shields.io/badge/Pricing-Pay%20per%20use-16A34A?style=flat-square)](https://claix.dev)
+[![Pricing](https://img.shields.io/badge/Pricing-Plans-16A34A?style=flat-square)](https://www.claix.dev/pricing)
 
 Claix is a hosted control layer for AI agents. Retrieve answers from your live database, inside the perimeter you set. Guard decides whether a proposed change is allowed. Your application executes the statement only when the answer is allow.
 
@@ -163,7 +163,7 @@ curl -X POST "https://claix.dev/check-sql" \
 
 A denial is still HTTP 200. Read `allowed`. Claix does not run the SQL. Your executor runs it only when `allowed` is true.
 
-Guard is €0.01 per check, priced separately from Retrieve. There is no model call on the check. Docs: [POST /check-sql](https://claix.dev/documentation/check-sql) and [claix.dev/guard](https://claix.dev/guard).
+Guard checks count toward the monthly allowance of the Cloud plan. There is no model call on the check. Docs: [POST /check-sql](https://claix.dev/documentation/check-sql) and [claix.dev/guard](https://claix.dev/guard).
 
 ---
 
@@ -222,13 +222,17 @@ Other agents discover Claix at [/.well-known/agent.json](https://claix.dev/.well
 
 ## Pricing
 
-| | Claix fee | You also pay |
-| --- | --- | --- |
-| Retrieve, Claix Managed AI | €0.10 per question | — |
-| Retrieve, your own LLM key (OpenAI, Google, Anthropic, or xAI) | €0.02 per question | Your provider's tokens |
-| Guard | €0.01 per check | — |
+Claix runs the model. Prices exclude tax. Every account starts on Free. Details: [claix.dev/pricing](https://www.claix.dev/pricing).
 
-Each question in a request counts as one question. With your own key, test the model in the Sandbox before you go live. Current rates are on the [pricing page](https://claix.dev).
+| Plan | Price | Retrieve / month | Guard Checks / month | Databases | Users | Logs |
+| --- | --- | --- | --- | --- | --- | --- |
+| Free | €0 | 50 | 1,000 | 1 | 1 | 3 days |
+| Basic | €25 / month | 1,000 | 10,000 | 2 | 1 | 14 days |
+| Teams | €69 / month | 3,500 | 35,000 | 5 | 5 | 30 days |
+| Scale | €199 / month | 10,000 | 100,000 | 15 | 15 | 90 days |
+| Enterprise | Custom annual license | Custom | Custom | Private VPC | Custom | Custom |
+
+Teams adds Slack approvals. Scale adds audit export. Enterprise runs inside your own network, with zero data egress.
 
 ---
 
