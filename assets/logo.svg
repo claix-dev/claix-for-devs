@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Claix">
+  <rect width="64" height="64" rx="12" fill="#000000"/>
+  <g fill="none" stroke="#a3e635" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+    <polygon points="32,12 43,18.5 32,25 21,18.5"/>
+    <polygon points="21,18.5 21,31.5 32,38 32,25"/>
+    <polygon points="43,18.5 43,31.5 32,38 32,25"/>
+    <polygon points="21,31.5 32,38 21,44.5 10,38"/>
+    <polygon points="10,38 10,51 21,57.5 21,44.5"/>
+    <polygon points="32,38 32,51 21,57.5 21,44.5"/>
+    <polygon points="32,38 43,31.5 54,38 43,44.5"/>
+    <polygon points="32,38 43,44.5 43,57.5 32,51"/>
+    <polygon points="43,44.5 54,38 54,51 43,57.5"/>
+  </g>
+</svg>

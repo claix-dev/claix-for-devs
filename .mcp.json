@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "claix": {
+      "type": "http",
+      "url": "https://www.claix.dev/mcp",
+      "headers": {
+        "x-api-key": "${CLAIX_API_KEY}"
+      }
+    }
+  }
+}

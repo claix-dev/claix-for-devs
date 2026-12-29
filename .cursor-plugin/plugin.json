@@ -1,0 +1,44 @@
+{
+  "name": "claix",
+  "displayName": "Claix — SQL Firewall & 1-Click Undo",
+  "version": "0.4.3",
+  "description": "Safe Database MCP & SQL Firewall for AI agents. Connect PostgreSQL, MySQL, MariaDB, SQL Server, and SQLite with blast-radius guards, PII masking, Slack approvals, audit logs, and 1-click row & schema undo.",
+  "author": {
+    "name": "Claix",
+    "url": "https://www.claix.dev"
+  },
+  "homepage": "https://www.claix.dev",
+  "repository": "https://github.com/claix-dev/claix-for-devs",
+  "license": "Apache-2.0",
+  "logo": "assets/logo.svg",
+  "categories": ["Infrastructure", "Data & Analytics"],
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "database",
+    "sql",
+    "sql-firewall",
+    "postgres",
+    "mysql",
+    "mariadb",
+    "sqlserver",
+    "sqlite",
+    "guardrails",
+    "rollback",
+    "pii-masking",
+    "ai-agents"
+  ],
+  "mcpServers": "./mcp.json",
+  "skills": "./skills/",
+  "variables": {
+    "type": "object",
+    "properties": {
+      "CLAIX_API_KEY": {
+        "type": "string",
+        "title": "Claix Runtime API Key",
+        "description": "Runtime API key (claix_rt_...) from https://www.claix.dev dashboard"
+      }
+    },
+    "required": ["CLAIX_API_KEY"]
+  }
+}

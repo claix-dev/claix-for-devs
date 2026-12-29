@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "claix",
+  "version": "0.4.3",
+  "description": "Safe Database MCP & SQL Firewall for AI agents. Connect PostgreSQL, MySQL, MariaDB, SQL Server, and SQLite with blast-radius guards, PII masking, Slack approvals, audit logs, and 1-click row & schema undo.",
+  "author": {
+    "name": "Claix",
+    "url": "https://www.claix.dev"
+  },
+  "homepage": "https://www.claix.dev",
+  "repository": "https://github.com/claix-dev/claix-for-devs",
+  "license": "Apache-2.0",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "database",
+    "sql",
+    "sql-firewall",
+    "postgres",
+    "mysql",
+    "mariadb",
+    "sqlserver",
+    "sqlite",
+    "guardrails",
+    "rollback",
+    "pii-masking",
+    "ai-agents"
+  ]
+}

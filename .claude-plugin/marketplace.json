@@ -1,0 +1,30 @@
+{
+  "name": "claix",
+  "description": "Claix Agent Plugin — Safe Database MCP and SQL Firewall for AI agents.",
+  "owner": {
+    "name": "Claix",
+    "url": "https://www.claix.dev"
+  },
+  "plugins": [
+    {
+      "name": "claix",
+      "source": "./",
+      "description": "Safe Database MCP & SQL Firewall for AI agents. Connect PostgreSQL, MySQL, MariaDB, SQL Server, and SQLite with blast-radius guards, PII masking, Slack approvals, audit logs, and 1-click row & schema undo.",
+      "version": "0.4.3",
+      "author": {
+        "name": "Claix",
+        "url": "https://www.claix.dev"
+      },
+      "homepage": "https://www.claix.dev",
+      "repository": "https://github.com/claix-dev/claix-for-devs",
+      "license": "Apache-2.0",
+      "keywords": [
+        "mcp",
+        "database",
+        "sql-firewall",
+        "rollback",
+        "ai-agents"
+      ]
+    }
+  ]
+}
