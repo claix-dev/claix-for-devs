@@ -30,6 +30,7 @@
   ],
   "mcpServers": "./mcp.json",
   "skills": "./skills/",
+  "agents": "./agents/",
   "variables": {
     "type": "object",
     "properties": {

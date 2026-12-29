@@ -1,0 +1,126 @@
+{
+  "name": "Claix",
+  "description": "Claix Retrieve, Guard, and Rollback for AI agents. Retrieve scopes reads and masks PII in SQL. Guard checks writes against AST, live catalog, plan_guard, recent_actions, scoped state_witness, and approvals. By default the check is READ ONLY. execute_on_allow runs the allowed write with tuple CAS. Rollback verifies and optionally applies CAS undo, including session-level task_id chains. Auth is x-api-key or Authorization Bearer. Responses are synchronous JSON.",
+  "version": "0.4.3",
+  "url": "https://www.claix.dev/a2a",
+  "preferredTransport": "JSONRPC",
+  "protocolVersion": "0.3",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": true
+  },
+  "defaultInputModes": ["application/json"],
+  "defaultOutputModes": ["application/json"],
+  "skills": [
+    {
+      "id": "retrieve",
+      "name": "Retrieve scoped rows",
+      "description": "Read-only Retrieve. POST /retrieve/{agent_name}. Tenant scope is applied out of band. Optional SQL PII masks: email, last4, phone, prefix, redact. Auth: x-api-key or Authorization Bearer.",
+      "tags": ["retrieve", "sql", "read"],
+      "examples": ["{\"skill\":\"retrieve\",\"agent_name\":\"shop\",\"question\":\"orders for this tenant\"}"],
+      "inputModes": ["application/json"],
+      "outputModes": ["application/json"],
+      "security": [{ "apiKey": [] }]
+    },
+    {
+      "id": "guard-check",
+      "name": "Guard SQL preflight",
+      "description": "Deterministic preflight of one SQL statement. AST and live catalog, optional plan_guard, recent_actions, scoped state_witness, optional task_id, human approval with approval_state_drift, optional execute_on_allow with tuple CAS. POST /check-sql.",
+      "tags": ["guard", "sql", "preflight"],
+      "examples": ["{\"skill\":\"guard-check\",\"sql\":\"UPDATE orders SET status = $1 WHERE id = $2\",\"params\":[\"paid\", 42]}"],
+      "inputModes": ["application/json"],
+      "outputModes": ["application/json"],
+      "security": [{ "apiKey": [] }]
+    },
+    {
+      "id": "guard-preview",
+      "name": "Guard dry-run preview",
+      "description": "Same checker as guard-check with dry_run: true. No write, no rollback capture. Returns redacted changes_preview and state_witness.",
+      "tags": ["guard", "preview", "dry_run"],
+      "examples": ["{\"skill\":\"guard-preview\",\"sql\":\"UPDATE orders SET status = $1 WHERE id = $2\",\"params\":[\"paid\", 42],\"dry_run\":true}"],
+      "inputModes": ["application/json"],
+      "outputModes": ["application/json"],
+      "security": [{ "apiKey": [] }]
+    },
+    {
+      "id": "rollback-verify",
+      "name": "Verify a rollback artifact",
+      "description": "READ ONLY Compare-And-Swap drift check, max_age TTL, and cross-table invariants. GET /rollback/{id} and POST /rollback/{id}/verify.",
+      "tags": ["rollback", "verify"],
+      "examples": ["{\"skill\":\"rollback-verify\",\"id\":\"8f3c1a2e\"}"],
+      "inputModes": ["application/json"],
+      "outputModes": ["application/json"],
+      "security": [{ "apiKey": [] }]
+    },
+    {
+      "id": "rollback-apply",
+      "name": "Apply a verified rollback",
+      "description": "One-call all-or-nothing CAS undo. POST /rollback/{id}/apply. Requires allow_apply and the inverse DML grant on claix_agent.",
+      "tags": ["rollback", "apply"],
+      "examples": ["{\"skill\":\"rollback-apply\",\"id\":\"8f3c1a2e\"}"],
+      "inputModes": ["application/json"],
+      "outputModes": ["application/json"],
+      "security": [{ "apiKey": [] }]
+    },
+    {
+      "id": "task-rollback-verify",
+      "name": "Verify a task rollback",
+      "description": "READ ONLY backward verify of every executed write of one task_id. POST /rollback/task/{taskId}/verify.",
+      "tags": ["rollback", "task", "verify"],
+      "examples": ["{\"skill\":\"task-rollback-verify\",\"task_id\":\"job-1\"}"],
+      "inputModes": ["application/json"],
+      "outputModes": ["application/json"],
+      "security": [{ "apiKey": [] }]
+    },
+    {
+      "id": "task-rollback-apply",
+      "name": "Apply a task rollback",
+      "description": "Undo every executed write of one task_id in reverse order inside one transaction. POST /rollback/task/{taskId}/apply. Requires allow_apply.",
+      "tags": ["rollback", "task", "apply"],
+      "examples": ["{\"skill\":\"task-rollback-apply\",\"task_id\":\"job-1\"}"],
+      "inputModes": ["application/json"],
+      "outputModes": ["application/json"],
+      "security": [{ "apiKey": [] }]
+    },
+    {
+      "id": "guard-doctor",
+      "name": "Audit connection privileges",
+      "description": "READ ONLY audit of least-privilege grants, foreign-key indexes, CASCADE/trigger rules, and SELECT needed for rollback invariants.",
+      "tags": ["guard", "doctor", "audit"],
+      "examples": ["{\"skill\":\"guard-doctor\",\"connection_id\":\"<uuid>\"}"],
+      "inputModes": ["application/json"],
+      "outputModes": ["application/json"],
+      "security": [{ "apiKey": [] }]
+    }
+  ],
+  "provider": {
+    "url": "https://www.claix.dev",
+    "organization": "Claix"
+  },
+  "documentationUrl": "https://www.claix.dev/documentation/a2a",
+  "iconUrl": "https://www.claix.dev/claix-logo.png",
+  "supportsAuthenticatedExtendedCard": false,
+  "securitySchemes": {
+    "apiKey": {
+      "type": "apiKey",
+      "name": "x-api-key",
+      "in": "header",
+      "description": "Claix API key. Send x-api-key or Authorization: Bearer."
+    }
+  },
+  "security": [{ "apiKey": [] }],
+  "supportedInterfaces": [
+    {
+      "url": "https://www.claix.dev/a2a",
+      "protocolBinding": "JSONRPC",
+      "tenant": "",
+      "protocolVersion": "1.0"
+    },
+    {
+      "url": "https://www.claix.dev/a2a",
+      "protocolBinding": "JSONRPC",
+      "tenant": "",
+      "protocolVersion": "0.3"
+    }
+  ]
+}

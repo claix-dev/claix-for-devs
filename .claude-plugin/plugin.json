@@ -30,6 +30,7 @@
   ],
   "mcpServers": "./.mcp.json",
   "skills": "./skills/",
+  "agents": ["./agents/claix-sql-firewall.md"],
   "variables": {
     "CLAIX_API_KEY": {
       "type": "string",

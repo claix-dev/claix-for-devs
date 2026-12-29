@@ -68,7 +68,11 @@ REST remains available without MCP:
 - **A2A:** [`https://www.claix.dev/.well-known/agent.json`](https://www.claix.dev/.well-known/agent.json)
 - **OpenAPI:** [`https://www.claix.dev/openapi.yaml`](https://www.claix.dev/openapi.yaml)
 
-Setup guides: [Connect PostgreSQL](https://www.claix.dev/documentation/connect-postgres) · [MySQL](https://www.claix.dev/documentation/connect-mysql) · [MariaDB](https://www.claix.dev/documentation/connect-mariadb) · [SQL Server](https://www.claix.dev/documentation/connect-sqlserver) · [SQLite](https://www.claix.dev/documentation/connect-sqlite) · [Runtime vs Admin API keys](https://www.claix.dev/documentation/api-keys) · [MCP](https://www.claix.dev/documentation/mcp)
+Setup guides: [Connect PostgreSQL](https://www.claix.dev/documentation/connect-postgres) · [MySQL](https://www.claix.dev/documentation/connect-mysql) · [MariaDB](https://www.claix.dev/documentation/connect-mariadb) · [SQL Server](https://www.claix.dev/documentation/connect-sqlserver) · [SQLite](https://www.claix.dev/documentation/connect-sqlite) · [Runtime vs Admin API keys](https://www.claix.dev/documentation/api-keys) · [MCP](https://www.claix.dev/documentation/mcp) · [A2A](https://www.claix.dev/documentation/a2a)
+
+### MCP vs A2A
+
+Use **MCP** (`https://www.claix.dev/mcp`) when Cursor, Grok Build, Claude Code, or another MCP client should call Claix tools in the editor. Use **A2A** when another agent or orchestrator discovers Claix and sends JSON-RPC `message/send` tasks. Fetch the public Agent Card at [`https://www.claix.dev/.well-known/agent.json`](https://www.claix.dev/.well-known/agent.json) (also [`/.well-known/agent-card.json`](https://www.claix.dev/.well-known/agent-card.json)), then `POST https://www.claix.dev/a2a` with the same runtime key. This repo includes `agents/claix-sql-firewall.md` and a local card copy at `.well-known/agent-card.json`. The live card remains the source of truth.
 
 ---
 
